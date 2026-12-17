@@ -6,3 +6,8 @@ Rebuild the judge with javac --release 15 Judge.java and jar cf judge.jar Judge.
 Only run trusted code. Browser-side tests and solution can be inspected. Practice only.
 Awards are self-reported quiz results. QR links embed name, date and answers and recalculate scores without verifying identity or providing forgery protection. Use an alias for privacy.
 QR library by Kazuhiko Arase, MIT license (see qrcode.js).
+
+## Mobile and offline
+Use Install app on the landing page for Android and iPhone installation steps. Open once online and check for the offline status before disconnecting. offline.html is also self-contained. Java needs internet. Offline speech requires a local voice.
+New certificates store ISO timestamps from the device and display India Standard Time. Older cards retain their original date only.
+Powered By Kapil. Copyright © Kapil. Third-party components retain their respective licenses.

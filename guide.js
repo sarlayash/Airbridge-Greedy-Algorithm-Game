@@ -2,11 +2,11 @@ const homeURL='https://sarlayash.github.io/Airbridge-Greedy-Algorithm-Game/',mov
 const qrGame=qrcode(0,'M');qrGame.addData(homeURL+'?play=1');qrGame.make()
 const localGame=location.protocol==='file:'
 for(let el of document.querySelectorAll('.scan')){
- el.innerHTML=qrGame.createImgTag(8,32,'Scan to play or download Airbridge')+'<strong style="font-size:16px">Scan to play or download</strong><br><a href="'+homeURL+'">Play online</a> · <a download="Airbridge-Offline.html" href="'+(localGame?homeURL:'')+'offline.html">Download offline</a>'
+ el.innerHTML=qrGame.createImgTag(8,32,'Scan to play or download Airbridge')+'<strong style="font-size:16px">Scan to play or download</strong><br><a href="'+homeURL+'">Play online</a><span class=sep> · </span><a download="Airbridge-Offline.html" href="'+(localGame?homeURL:'')+'offline.html">Download offline</a>'
 }
 function chooseDevice(){
  movie.pause();$('cinema').hidden=true;$('choose').hidden=false
- $('language').focus()
+ scrollTo(0,0)
 }
 movie.onended=movie.onerror=$('skip').onclick=chooseDevice
 function intro(){
@@ -15,7 +15,7 @@ function intro(){
 }
 function enter(mode){
  document.body.classList.toggle('mobile',mode==='mobile');document.body.classList.remove('boot');$('gate').hidden=true
- $('voice').value=$('language').value;guide();scrollTo(0,0)
+ $('voice').value=$('language').value;page(0)
 }
 $('mobile').onclick=()=>enter('mobile');$('laptop').onclick=()=>enter('laptop')
 $('voice').innerHTML=$('language').innerHTML
@@ -61,3 +61,9 @@ if(!localGame&&'serviceWorker' in navigator){
 addEventListener('beforeinstallprompt',e=>{
  e.preventDefault();$('install').hidden=false;$('install').onclick=async()=>{await e.prompt();$('install').hidden=true}
 })
+
+document.querySelectorAll('.year').forEach(n=>n.textContent=new Date().toLocaleString('en-IN',{year:'numeric',timeZone:'Asia/Kolkata'}))
+$('getApp').onclick=$('downloadGame').onclick
+$('brand').onclick=()=>{synth?.cancel();document.body.classList.add('boot');$('gate').hidden=false;chooseDevice()}
+if(localGame)$('getApp').textContent='App info'
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('getApp').textContent='Offline status'

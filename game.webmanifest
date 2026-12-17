@@ -1,1 +1,27 @@
-{"name":"Airbridge · Drone Rescue","short_name":"Airbridge","start_url":"./","scope":"./","display":"standalone","background_color":"#09111e","theme_color":"#09111e","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"},{"src":"small.png","sizes":"192x192","type":"image/png"}]}
+{
+  "name": "Airbridge · Drone Rescue by Kapil",
+  "short_name": "Airbridge",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09111e",
+  "theme_color": "#09111e",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "small.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "id": "./",
+  "description": "Practice fractional knapsack with drone rescue missions, Java and a quiz.",
+  "categories": [
+    "education",
+    "games"
+  ]
+}
