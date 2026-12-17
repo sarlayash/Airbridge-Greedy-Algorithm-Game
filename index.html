@@ -2,8 +2,48 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#09111e;color:#f3f7ff;font:15px/1.5 "Segoe UI",sans-serif;--mint:#55ebca;--line:#26364b;--muted:#a3b4c9}main,header{width:min(1200px,94%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:76px}body:before{content:"";position:absolute;top:75px;width:100%;border-bottom:1px solid var(--line)}strong{font-size:21px;letter-spacing:-.7px}svg{vertical-align:middle}button,select,textarea{font:inherit;color:inherit;background:#19283c;border:1px solid #34465d;border-radius:9px;padding:10px 15px}button,select{cursor:pointer;font-weight:600}button:hover,select:hover{border-color:var(--mint);color:var(--mint)}button:disabled{opacity:.4;cursor:default}nav button{background:none;border:none;color:var(--muted);font-size:14px}nav .active{background:#173439;color:var(--mint)}small,.tag,label{font:600 12px/1.6 Consolas,monospace;letter-spacing:1.2px;color:var(--mint);text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-1.4px}h2{font-size:20px;letter-spacing:-.5px}p,.muted{color:var(--muted)}.intro{margin:28px 0 22px}.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:20px}.panel,article{border:1px solid var(--line);border-radius:16px;background:#101c2d;overflow:hidden}.scene{position:relative;background:#233449}canvas{width:100%;display:block;image-rendering:pixelated}.tag{position:absolute;top:16px;left:16px;background:#081525da;padding:6px 12px;border-radius:6px}.right{left:auto;right:16px;color:white}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;padding:21px 0}.stats div{padding:0 12%;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats small{color:var(--muted)}b{font-size:25px;display:block}em{font:normal 15px "Segoe UI";color:var(--muted)}aside,article{padding:22px}aside{display:flex;flex-direction:column;gap:16px}.link{background:none;border:none;padding:3px;color:var(--mint);font-size:14px}.item{padding:15px 0;border-top:1px solid var(--line)}.icon{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#ffffff0b;flex-shrink:0}.desc{flex:1;font-size:16px;font-weight:650}.desc p{font-size:13px;font-weight:400}.qty{font:600 14px Consolas,monospace}.item button{padding:5px 10px;font-size:13px}input{width:100%;accent-color:var(--mint);cursor:pointer;margin:13px 0 0}#items{max-height:420px;overflow:auto}.actions{margin-top:auto;display:flex;gap:9px}.primary{background:var(--mint);color:#062622;border:none;flex:1;padding:14px}.primary:hover{background:#89ffe2;color:#062622}.bar{background:#26374d;height:7px;border-radius:6px;overflow:hidden;margin-top:9px}#fill{height:100%;background:var(--mint);transition:width .2s}.tip{margin:18px 0 36px;padding:17px 21px;background:#132237;border:1px solid #263952;border-radius:12px}.tip p{flex:1}.tip button{white-space:nowrap}article{max-width:900px;margin:30px auto 60px;padding:clamp(18px,4vw,45px)}article p{margin:12px 0;line-height:1.75}article h2{margin-top:24px}pre,textarea{padding:16px;background:#08111e;border-radius:9px;overflow:auto;color:#cde5ff;font:14px/1.6 Consolas,monospace}textarea{width:100%;resize:vertical}.samples{display:grid;grid-template-columns:1fr 1fr;gap:18px}dialog{color:inherit;background:#122037;border:1px solid #415572;border-radius:16px;width:min(460px,94%);padding:26px}dialog::backdrop{background:#030918bb}dialog p{margin:14px 0}#result{color:var(--mint);white-space:pre-line} [hidden]{display:none!important}@media(max-width:900px){.grid{grid-template-columns:1fr}header{height:auto;padding:14px 0;flex-wrap:wrap}body:before,header small{display:none}nav{gap:2px}nav button{padding:8px}.intro,.tip{flex-wrap:wrap}.stats div{padding:0 8%}b{font-size:20px}.stats small,.tag{font-size:10px;letter-spacing:.4px}.samples{grid-template-columns:1fr}.tip p{min-width:70%}.tag{top:8px;padding:4px}.intro{margin-top:14px}}
 </style>
-<header><strong><svg width="39" height="34" viewBox="0 0 40 34"><path fill="#55ebca" d="M1 29 18 3l17 26-17-9z"/><path fill="#09111e" d="M18 11v9L8 26z"/></svg> Airbridge</strong><nav><button class=active>Simulator</button><button>Problem</button><button>Test lab</button><button>Java 15</button><button>Assessment</button></nav><small>● System online</small></header>
-<main>
+<link rel=manifest href="game.webmanifest"><link rel=icon href="icon.png"><meta name=theme-color content="#09111e"><body class=boot><style>
+body.boot>header,body.boot>main,body.boot>#tools{display:none}
+#gate{min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#1d415b,transparent 70%);padding:15px}
+#cinema{max-width:1150px;width:100%;position:relative}
+#film{width:100%;max-height:88dvh;display:block;border-radius:18px;background:#081321}
+#skip{position:absolute;right:3%;bottom:5%;background:#0b1a2ede;padding:7px 14px}
+#choose{width:min(100%,790px);padding:clamp(16px,4vw,38px);display:grid;grid-template-columns:1fr 205px;gap:26px;align-items:center}
+#choose h1{line-height:1.15;margin:14px 0 24px}
+#choose select{width:100%;margin:5px 0 16px}
+#choose button{min-height:64px;flex:1}
+.scan{text-align:center;font-size:14px}.scan img{display:block;margin:0 auto 8px;width:min(100%,180px);image-rendering:pixelated;border-radius:10px}
+.scan a,#installBox a{color:var(--mint)}
+#tools{margin:14px auto 0;width:min(1200px,94%);padding:10px 14px;border-radius:12px;background:#122236;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#tools select,#tools button{padding:7px 11px;font-size:14px}
+#caption{flex:1;min-width:190px;color:#d6e5f5;font-size:14px}
+#installBox{text-align:center}#installBox button{margin:10px 3px}
+#installBox p{font-size:14px}
+body.mobile main,body.mobile header,body.mobile #tools{max-width:700px}
+body.mobile .grid,body.mobile .samples{grid-template-columns:1fr}
+body.mobile header{height:auto;flex-wrap:wrap;padding-top:12px}
+body.mobile:before,body.mobile header small{display:none}
+body.mobile button{min-height:44px}
+body.mobile .intro,body.mobile .tip{flex-wrap:wrap}
+body.mobile .item input{height:27px}
+@media(max-width:700px){
+#choose{grid-template-columns:1fr;gap:18px}#choose h1{font-size:27px;margin:10px 0 14px}
+.scan img{width:144px}#tools #caption{order:5;flex-basis:100%}
+#skip{font-size:12px;bottom:auto;top:calc(100% + 10px)}
+nav{width:100%;justify-content:flex-start}nav button{font-size:13px;padding:6px}
+}
+</style>
+<div id=gate>
+<div id=cinema><video id=film muted autoplay playsinline preload=auto src="intro.mp4" aria-label="Flood relief drone loading and delivering aid"></video><button id=skip>Skip intro →</button></div>
+<div id=choose class=panel hidden><div><small>AIRBRIDGE / FLIGHT SCHOOL</small>
+<h1>Are you on a laptop or mobile?</h1>
+<label for=language>Voice assistant</label>
+<select id=language><option value=en-IN>English (India)</option><option value=hi-IN>हिन्दी (भारत)</option><option value=off>Off · Text only</option></select>
+<div class=actions><button class=primary id=laptop>▣ Laptop</button><button id=mobile>▯ Mobile</button></div>
+<p style="font-size:13px;margin-top:14px">Choose your layout to start. Voice quality depends on your device.</p></div>
+<div class=scan></div></div></div>
+<header><strong><svg width="39" height="34" viewBox="0 0 40 34"><path fill="#55ebca" d="M1 29 18 3l17 26-17-9z"/><path fill="#09111e" d="M18 11v9L8 26z"/></svg> Airbridge</strong><nav><button class=active>Simulator</button><button>Problem</button><button>Test lab</button><button>Java 15</button><button>Assessment</button></nav><small id=network>● Online</small></header>
+<div id=tools><select aria-label="Voice language" id=voice></select><button id=repeat>▶ Listen</button><span id=caption aria-live=polite>Flight assistant</span><button id=downloadGame>QR · Get game ↓</button></div><main>
 <section>
 <div class="row intro"><div><small id=mission></small><h1 id=title></h1><p>Maximize the aid value delivered in a single flight.</p></div><select aria-label="Select mission" id=level><option>01 · Flood relief</option><option>02 · Mountain rescue</option><option>03 · Storm response</option><option>04 · Final evacuation</option><option>Custom mission</option></select></div>
 <div class=grid><div class=panel><div class=scene><canvas width=480 height=270 aria-label="Animated cargo drone flying across a mountain river to a rescue camp"></canvas><span class=tag id=status>● Hovering</span><span class="tag right" id=alt></span></div>
@@ -123,11 +163,11 @@ public class Solution {
 <div id=quiz></div><div class=actions><button id=prev onclick="step(-1)">Back</button><button class=primary id=forward onclick="step(1)">Next question</button></div></div>
 <div id=awards hidden></div></article></section>
 </main><dialog><small id=rank></small><h1 id=report></h1><p id=result></p><p id=review></p><div class=actions><button onclick="closeReport(false)">Retry</button><button id=next class=primary onclick="closeReport(true)">Next mission →</button></div></dialog>
-<script src="qrcode.js"></script><script>
+<dialog id=installBox><form method=dialog><button style="float:right">Close</button></form><h2>Take Airbridge with you</h2><div class=scan></div><p id=storage></p><p>On a phone, use Add to Home Screen from the browser menu or Share menu. Wait for the game to be saved before disconnecting.</p><p>Simulator, test lab and quiz work offline. Java needs internet. Voice guidance needs an installed voice offline.</p><button hidden id=install>Install</button><button id=switchMode>Change layout</button><button id=replay>Replay intro</button></dialog><script src="qrcode.js"></script><script>
 const $=id=>document.getElementById(id),levels=[ [50,[60,10],[100,20],[120,30]], [10,[100,5],[60,10]], [28,[90,20],[75,8],[48,6],[110,16]], [41,[91,13],[144,24],[70,7],[100,12],[93,11]] ];
 let current=0,C,A,q,start=null,custom,kg=0,points=0;
 const names=['Medicine','Food packs','Water','Blankets','Batteries'],colors=['#ff887d','#ffcb74','#6bc9ff','#b6a0ff','#55ebca'],paths=['M9 3h6v6h6v6h-6v6H9v-6H3V9h6z','M4 10Q0 3 12 3T20 10V21H4Z','M12 2Q-3 21 12 22Q27 21 12 2','M3 5h18v14H3z','M5 5h14v17H5zM9 1h6v3H9z'];
-function page(i){document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!=j);document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i==j));scrollTo(0,0)}
+function page(i){document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!=j);document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i==j));scrollTo(0,0);if(window.guide)guide()}
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>page(i))
 $('level').onchange=()=>{let i=$('level').selectedIndex;if(i===4&&!custom){page(2);$('level').selectedIndex=current}else load(i)}
 function load(i){current=i;$('level').selectedIndex=i;[C,...A]=i===4?custom:levels[i];$('title').textContent=$('level').value.split(' · ').pop();$('mission').textContent=i===4?'Custom flight':'Mission 0'+(i+1)+' / 04   •   '+['Training','Training','Advanced','Expert'][i];
@@ -138,15 +178,15 @@ function pack(i){change(i,q[i]?0:A[i][1]||1)}
 function update(){kg=0;let n=0n,d=1n;A.forEach(([v,w],i)=>{kg+=w?q[i]:0;if(!q[i])return;let den=BigInt(w||1);n=n*den+BigInt(v)*BigInt(q[i])*d;d*=den});let cents=(200n*(n<0n?-n:n)+d)/(2n*d);points=Number(cents)*(n<0n?-1:1)/100;document.querySelectorAll('.item input').forEach((s,i)=>{s.value=q[i];$('q'+i).textContent=A[i][1]?q[i]+' kg':q[i]?'Full':'Free';$('b'+i).textContent=q[i]?'Clear':'Load';$('b'+i).disabled=!q[i]&&kg===C&&!!A[i][1]});
 $('usage').textContent=kg+' / '+C+' kg';$('fill').style.width=(C?100*kg/C:0)+'%';$('mass').innerHTML=kg+' <em>kg</em>';$('score').textContent=points.toFixed(2);$('left').innerHTML=C-kg+' <em>kg</em>'}
 function solve([c,...a]){let total=0n,plan=a.map(()=>0);for(let [v,w,i] of a.map(([v,w],i)=>[v,w,i]).filter(x=>x[0]>0).sort((a,b)=>b[0]*a[1]-a[0]*b[1])){let x=Math.min(c,w);plan[i]=w?x:1;c-=x;let d=BigInt(w||1);total+=(BigInt(v)*BigInt(plan[i])*100n+d/2n)/d}return [String(total/100n)+'.'+String(total%100n).padStart(2,'0'),plan]}
-function hint(){$('guide').textContent='Prioritize the highest value per kg. In depot order: '+A.map(([v,w])=>w?(v/w).toFixed(2):'weightless').join(' · ')}
+function hint(){guide(['Divide value by weight. Start with the highest result.','कीमत को वज़न से भाग दीजिए। सबसे बड़े नतीजे वाला सामान पहले चुनिए।']);$('guide').textContent='Prioritize the highest value per kg. In depot order: '+A.map(([v,w])=>w?(v/w).toFixed(2):'weightless').join(' · ')}
 function run(play){let rows=$('data').value.trim().split(/\r?\n/).map(l=>l.trim().split(/\s+/));if(rows.some(r=>r.length!==2||r.some(x=>! /^-?\d+$/.test(x)||Math.abs(+x)>10000000)||+r[1]<0)||+rows[0][0]!==rows.length-1){$('answer').textContent='Check row count, integer pairs and nonnegative weights. Browser limit: ±10,000,000 per number.';return}
 let d=[+rows[0][1],...rows.slice(1).map(r=>r.map(Number))];$('answer').textContent=solve(d)[0];if(play){if(d.length>101){$('answer').textContent+=' · Play mode supports up to 100 supplies.';return}custom=d;load(4);page(0)}}
 const cases="W1tbMCxbNjAsMTBdXSwiMC4wMCJdLFtbNV0sIjAuMDAiXSxbWzIwLFs1LDJdLFsxMiw4XV0sIjE3LjAwIl0sW1szLFsxMCw2XSxbMTgsM11dLCIxOC4wMCJdLFtbMSxbMiwzXV0sIjAuNjciXSxbWzgsWzEwLDVdLFsyMCwxMF1dLCIxNi4wMCJdLFtbMCxbOSwwXSxbMywxXV0sIjkuMDAiXSxbWzQsWy04LDFdLFswLDBdLFsxMSwzXV0sIjExLjAwIl0sW1sxLFsxLDhdXSwiMC4xMyJdLFtbMjAsWzk1LDE5XSxbNjAsMTBdLFs4MCwxMF1dLCIxNDAuMDAiXV0=";
 function tests(){$('passed').textContent=JSON.parse(atob(cases)).map(([d,a],i)=>'Case '+(i+1)+'   '+(solve(d)[0]===a?'PASS':'FAIL')).join('\n')}
 async function copyCode(b){try{await navigator.clipboard.writeText($('code').textContent);b.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Press Ctrl+C'}}
-function fly(){if(!q.some(Boolean)&&A.some(([v,w])=>v>0&&(!w||C>0))){hint();return}if(start!==null)return;start=performance.now();document.querySelectorAll('main button,main input,select,nav button').forEach(b=>b.disabled=true);$('status').textContent='● In transit';$('launch').textContent='Delivering…'}
+function fly(){if(!q.some(Boolean)&&A.some(([v,w])=>v>0&&(!w||C>0))){hint();return}if(start!==null)return;guide(['Drone airborne. Heading to the rescue camp.','ड्रोन उड़ चुका है। हम राहत शिविर की ओर जा रहे हैं।']);start=performance.now();document.querySelectorAll('main button,main input,select,nav button').forEach(b=>b.disabled=true);$('status').textContent='● In transit';$('launch').textContent='Delivering…'}
 function finish(){start=null;document.querySelectorAll('main button,main input,select,nav button').forEach(b=>b.disabled=false);update();$('status').textContent='● Hovering';$('launch').textContent='Launch drone →';let [best,plan]=solve([C,...A]),win=points.toFixed(2)===best;
-$('rank').textContent='Delivery complete';$('report').textContent=win?'Perfect delivery!':'Aid delivered';$('result').textContent='Your value   '+points.toFixed(2)+'\nMaximum   '+best;$('review').textContent=win?'You found an optimal load.':'One optimal load in depot order: '+plan.map((x,i)=>A[i][1]?x+' kg':x?'Full':'Skip').join(', ');$('next').textContent=current>=3?'First mission':'Next mission →';document.querySelector('dialog').showModal()}
+$('rank').textContent='Delivery complete';$('report').textContent=win?'Perfect delivery!':'Aid delivered';$('result').textContent='Your value   '+points.toFixed(2)+'\nMaximum   '+best;$('review').textContent=win?'You found an optimal load.':'One optimal load in depot order: '+plan.map((x,i)=>A[i][1]?x+' kg':x?'Full':'Skip').join(', ');$('next').textContent=current>=3?'First mission':'Next mission →';document.querySelector('dialog').showModal();guide(win?['Perfect delivery! You found the best load.','शाबाश! आपने सबसे अच्छा सामान चुना।']:['Delivery complete. Check the suggested load and try again.','सामान पहुँच गया है। बेहतर नतीजे के लिए सुझाया गया सामान लेकर फिर कोशिश कीजिए।'])}
 function closeReport(next){document.querySelector('dialog').close();load(next?(current>=3?0:current+1):current)}
 load(0)
 const cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),bg=document.createElement('canvas');bg.width=480;bg.height=270;let g=bg.getContext('2d'),seed=48;
@@ -190,7 +230,7 @@ $('src').oninput=saveDraft
 $('src').onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();e.target.setRangeText('    ',e.target.selectionStart,e.target.selectionEnd,'end');saveDraft()}}
 let frame,turn=0
 function cancelRun(msg='Stopped.'){turn++;frame?.remove();frame=null;$('tryit').disabled=$('submit').disabled=false;$('stop').hidden=true;$('log').textContent=msg}
-async function execute(submit){
+async function execute(submit){if(!navigator.onLine||location.protocol==='file:'){$('log').textContent='Java requires the online app. Connect to the internet and choose Play online in Get game.';return}
  const id=++turn,box=$('log'),src=$('src').value,all=JSON.parse(atob(cases));
  $('tryit').disabled=$('submit').disabled=true;$('stop').hidden=false
  box.textContent='Starting Java… Keep this tab open.'
@@ -287,4 +327,4 @@ showQuestion()
 function checkQR(){if(location.hash.startsWith('#check=')){page(4);try{award(JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(7)))))),true)}catch{$('awards').hidden=false;$('awards').textContent='Invalid QR record.'}}}
 checkQR();window.onhashchange=checkQR
 
-</script></html>
+</script><script src="guide.js"></script></body></html>
