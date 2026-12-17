@@ -2465,7 +2465,7 @@ var qrcode = function() {
 const $=id=>document.getElementById(id),levels=[ [50,[60,10],[100,20],[120,30]], [10,[100,5],[60,10]], [28,[90,20],[75,8],[48,6],[110,16]], [41,[91,13],[144,24],[70,7],[100,12],[93,11]] ];
 let current=0,C,A,q,start=null,custom,kg=0,points=0;
 const names=['Medicine','Food packs','Water','Blankets','Batteries'],colors=['#ff887d','#ffcb74','#6bc9ff','#b6a0ff','#55ebca'],paths=['M9 3h6v6h6v6h-6v6H9v-6H3V9h6z','M4 10Q0 3 12 3T20 10V21H4Z','M12 2Q-3 21 12 22Q27 21 12 2','M3 5h18v14H3z','M5 5h14v17H5zM9 1h6v3H9z'];
-function page(i){document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!=j);document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i==j));scrollTo(0,0);if(window.guide)guide()}
+function page(i){document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!=j);document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i==j));scrollTo(0,0);if(typeof window.guide==='function')window.guide()}
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>page(i))
 $('level').onchange=()=>{let i=$('level').selectedIndex;if(i===4&&!custom){page(2);$('level').selectedIndex=current}else load(i)}
 function load(i){current=i;$('level').selectedIndex=i;[C,...A]=i===4?custom:levels[i];$('title').textContent=$('level').value.split(' · ').pop();$('mission').textContent=i===4?'Custom flight':'Mission 0'+(i+1)+' / 04   •   '+['Training','Training','Advanced','Expert'][i];
