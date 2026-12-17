@@ -115,8 +115,18 @@ article{margin-top:14px;padding:15px}
 #choose #laptop{background:#19283c;border:1px solid #34465d;color:white}
 }
 </style>
-<div id=choose hidden>
-<div class=topline><div class=logoLock><img src="small.png" alt="">Airbridge</div><button id=getApp>Install app ↓</button></div>
+<style>
+.apk{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:10px;background:#55ebca;color:#052329;font-weight:700;text-decoration:none;min-height:46px;text-align:center}
+.apk:hover{background:#a0ffed}
+.androidBox{display:flex;align-items:center;justify-content:center;gap:17px;padding:16px;border-radius:16px;background:#122537;margin:18px 0;text-align:left}
+.androidBox img{width:120px;height:auto;display:block;image-rendering:pixelated;border-radius:7px}
+.androidBox p{margin:5px 0 10px;font-size:14px}
+#choose .androidBox{margin:12px 0 0}
+#choose .topline{display:flex;gap:10px}
+#choose .logoLock{margin-right:auto}
+@media(max-width:600px){.topline .apk{order:3;width:100%}.androidBox{flex-wrap:wrap;text-align:center}.androidBox .apk{width:100%}}
+</style><div id=choose hidden>
+<div class=topline><div class=logoLock><img src="small.png" alt="">Airbridge</div><a class="apk" href="Airbridge.apk" download="Airbridge.apk">Download Android APK ↓</a><button id=getApp>Web app</button></div>
 <div class=showcase>
 <div class=welcome>
 <small>Drone rescue · Flight school</small>
@@ -129,7 +139,7 @@ article{margin-top:14px;padding:15px}
 </div>
 <div class=preview><canvas id=vista width=480 height=270 aria-label="Drone hovering over the valley"></canvas><div class=scan></div></div>
 </div>
-<div class=founder><div><small>Founder’s note</small><h2>Kapil</h2></div><p>I built Airbridge so you can try an idea before you write a line of code. Fly once with your first instinct. Then change just one thing in your cargo and see what happens. That’s where the algorithm starts to make sense.</p></div>
+<div class="androidBox"><a href="Airbridge.apk" download="Airbridge.apk"><img src="apk-qr.png" alt="Scan for direct APK download"></a><div><small>Android 8.0+ · v1.0.0</small><p>Scan to download the Android app. Play offline from your first launch.</p><a class="apk" href="Airbridge.apk" download="Airbridge.apk">Download Android APK ↓</a></div></div><div class=founder><div><small>Founder’s note</small><h2>Kapil</h2></div><p>I built Airbridge so you can try an idea before you write a line of code. Fly once with your first instinct. Then change just one thing in your cargo and see what happens. That’s where the algorithm starts to make sense.</p></div>
 <div class=credits><span>Powered By Kapil</span><span>© <span class=year></span> Kapil. All rights reserved.</span></div>
 </div></div>
 
@@ -255,7 +265,7 @@ public class Solution {
 <div id=quiz></div><div class=actions><button id=prev onclick="step(-1)">Back</button><button class=primary id=forward onclick="step(1)">Next question</button></div></div>
 <div id=awards hidden></div></article></section>
 </main><footer class=credits><span>Powered By Kapil</span><span>© <span class=year></span> Kapil. All rights reserved.</span></footer><dialog><small id=rank></small><h1 id=report></h1><p id=result></p><p id=review></p><div class=actions><button onclick="closeReport(false)">Retry</button><button id=next class=primary onclick="closeReport(true)">Next mission →</button></div></dialog>
-<dialog id=installBox><form method=dialog><button style="float:right">Close</button></form><h2>Take Airbridge with you</h2><div class=scan></div><p id=storage></p><p><b style='font-size:16px'>Android</b> In Chrome, tap the menu and choose Add to Home screen or Install app.</p><p><b style='font-size:16px'>iPhone</b> In Safari, tap Share, then Add to Home Screen. Open the installed app once online and wait for the offline confirmation.</p><p>Simulator, test lab and quiz work offline. Java needs internet. Voice guidance needs an installed voice offline.</p><button hidden id=install>Install</button><button id=switchMode>Change layout</button><button id=replay>Replay intro</button></dialog><script src="qrcode.js"></script><script>
+<dialog id=installBox><form method=dialog><button style="float:right">Close</button></form><h2>Take Airbridge with you</h2><div class="androidBox"><a href="Airbridge.apk" download="Airbridge.apk"><img src="apk-qr.png" alt="Scan for direct APK download"></a><div><small>Android 8.0+ · v1.0.0</small><p>Scan to download the Android app. Play offline from your first launch.</p><a class="apk" href="Airbridge.apk" download="Airbridge.apk">Download Android APK ↓</a></div></div><div class=scan></div><p id=storage></p><p><b style='font-size:16px'>Android</b> Open the downloaded APK and follow Android’s install prompts. You can also install the web version from Chrome.</p><p><b style='font-size:16px'>iPhone</b> In Safari, tap Share, then Add to Home Screen. Open the installed app once online and wait for the offline confirmation.</p><p>Simulator, test lab and quiz work offline. Java needs internet. Voice guidance needs an installed voice offline.</p><button hidden id=install>Install</button><button id=switchMode>Change layout</button><button id=replay>Replay intro</button></dialog><script src="qrcode.js"></script><script>
 const $=id=>document.getElementById(id),levels=[ [50,[60,10],[100,20],[120,30]], [10,[100,5],[60,10]], [28,[90,20],[75,8],[48,6],[110,16]], [41,[91,13],[144,24],[70,7],[100,12],[93,11]] ];
 let current=0,C,A,q,start=null,custom,kg=0,points=0;
 const names=['Medicine','Food packs','Water','Blankets','Batteries'],colors=['#ff887d','#ffcb74','#6bc9ff','#b6a0ff','#55ebca'],paths=['M9 3h6v6h6v6h-6v6H9v-6H3V9h6z','M4 10Q0 3 12 3T20 10V21H4Z','M12 2Q-3 21 12 22Q27 21 12 2','M3 5h18v14H3z','M5 5h14v17H5zM9 1h6v3H9z'];

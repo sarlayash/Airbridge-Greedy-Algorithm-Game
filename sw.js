@@ -1,7 +1,7 @@
-const prefix='airbridge-drone-',version=prefix+'4'
+const prefix='airbridge-drone-',version=prefix+'5'
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
- await cache.addAll(['./','icon.png','small.png','game.webmanifest','qrcode.js','guide.js','runner.html','judge.jar','offline.html'].map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))
+ await cache.addAll(['./','icon.png','small.png','game.webmanifest','qrcode.js','guide.js','runner.html','judge.jar','offline.html','apk-qr.png','Airbridge.apk'].map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
