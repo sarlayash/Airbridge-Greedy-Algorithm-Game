@@ -1,0 +1,290 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Airbridge · Drone rescue</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09111e;color:#f3f7ff;font:15px/1.5 "Segoe UI",sans-serif;--mint:#55ebca;--line:#26364b;--muted:#a3b4c9}main,header{width:min(1200px,94%);margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:76px}body:before{content:"";position:absolute;top:75px;width:100%;border-bottom:1px solid var(--line)}strong{font-size:21px;letter-spacing:-.7px}svg{vertical-align:middle}button,select,textarea{font:inherit;color:inherit;background:#19283c;border:1px solid #34465d;border-radius:9px;padding:10px 15px}button,select{cursor:pointer;font-weight:600}button:hover,select:hover{border-color:var(--mint);color:var(--mint)}button:disabled{opacity:.4;cursor:default}nav button{background:none;border:none;color:var(--muted);font-size:14px}nav .active{background:#173439;color:var(--mint)}small,.tag,label{font:600 12px/1.6 Consolas,monospace;letter-spacing:1.2px;color:var(--mint);text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-1.4px}h2{font-size:20px;letter-spacing:-.5px}p,.muted{color:var(--muted)}.intro{margin:28px 0 22px}.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:20px}.panel,article{border:1px solid var(--line);border-radius:16px;background:#101c2d;overflow:hidden}.scene{position:relative;background:#233449}canvas{width:100%;display:block;image-rendering:pixelated}.tag{position:absolute;top:16px;left:16px;background:#081525da;padding:6px 12px;border-radius:6px}.right{left:auto;right:16px;color:white}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;padding:21px 0}.stats div{padding:0 12%;border-right:1px solid var(--line)}.stats div:last-child{border:0}.stats small{color:var(--muted)}b{font-size:25px;display:block}em{font:normal 15px "Segoe UI";color:var(--muted)}aside,article{padding:22px}aside{display:flex;flex-direction:column;gap:16px}.link{background:none;border:none;padding:3px;color:var(--mint);font-size:14px}.item{padding:15px 0;border-top:1px solid var(--line)}.icon{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#ffffff0b;flex-shrink:0}.desc{flex:1;font-size:16px;font-weight:650}.desc p{font-size:13px;font-weight:400}.qty{font:600 14px Consolas,monospace}.item button{padding:5px 10px;font-size:13px}input{width:100%;accent-color:var(--mint);cursor:pointer;margin:13px 0 0}#items{max-height:420px;overflow:auto}.actions{margin-top:auto;display:flex;gap:9px}.primary{background:var(--mint);color:#062622;border:none;flex:1;padding:14px}.primary:hover{background:#89ffe2;color:#062622}.bar{background:#26374d;height:7px;border-radius:6px;overflow:hidden;margin-top:9px}#fill{height:100%;background:var(--mint);transition:width .2s}.tip{margin:18px 0 36px;padding:17px 21px;background:#132237;border:1px solid #263952;border-radius:12px}.tip p{flex:1}.tip button{white-space:nowrap}article{max-width:900px;margin:30px auto 60px;padding:clamp(18px,4vw,45px)}article p{margin:12px 0;line-height:1.75}article h2{margin-top:24px}pre,textarea{padding:16px;background:#08111e;border-radius:9px;overflow:auto;color:#cde5ff;font:14px/1.6 Consolas,monospace}textarea{width:100%;resize:vertical}.samples{display:grid;grid-template-columns:1fr 1fr;gap:18px}dialog{color:inherit;background:#122037;border:1px solid #415572;border-radius:16px;width:min(460px,94%);padding:26px}dialog::backdrop{background:#030918bb}dialog p{margin:14px 0}#result{color:var(--mint);white-space:pre-line} [hidden]{display:none!important}@media(max-width:900px){.grid{grid-template-columns:1fr}header{height:auto;padding:14px 0;flex-wrap:wrap}body:before,header small{display:none}nav{gap:2px}nav button{padding:8px}.intro,.tip{flex-wrap:wrap}.stats div{padding:0 8%}b{font-size:20px}.stats small,.tag{font-size:10px;letter-spacing:.4px}.samples{grid-template-columns:1fr}.tip p{min-width:70%}.tag{top:8px;padding:4px}.intro{margin-top:14px}}
+</style>
+<header><strong><svg width="39" height="34" viewBox="0 0 40 34"><path fill="#55ebca" d="M1 29 18 3l17 26-17-9z"/><path fill="#09111e" d="M18 11v9L8 26z"/></svg> Airbridge</strong><nav><button class=active>Simulator</button><button>Problem</button><button>Test lab</button><button>Java 15</button><button>Assessment</button></nav><small>● System online</small></header>
+<main>
+<section>
+<div class="row intro"><div><small id=mission></small><h1 id=title></h1><p>Maximize the aid value delivered in a single flight.</p></div><select aria-label="Select mission" id=level><option>01 · Flood relief</option><option>02 · Mountain rescue</option><option>03 · Storm response</option><option>04 · Final evacuation</option><option>Custom mission</option></select></div>
+<div class=grid><div class=panel><div class=scene><canvas width=480 height=270 aria-label="Animated cargo drone flying across a mountain river to a rescue camp"></canvas><span class=tag id=status>● Hovering</span><span class="tag right" id=alt></span></div>
+<div class=stats><div><small>Payload</small><b id=mass></b></div><div><small>Aid value</small><b style="color:var(--mint)" id=score></b></div><div><small>Space left</small><b id=left></b></div></div></div>
+<aside class=panel><div class=row><h2>Supply depot</h2><button class=link onclick="resetLoad()">↻ Reset</button></div>
+<div><div class=row><span class=muted>Drone capacity</span><span class=qty id=usage></span></div><div class=bar><div id=fill></div></div></div>
+<div id=items></div><div class=actions><button onclick="hint()">Hint</button><button class=primary id=launch onclick="fly()">Launch drone &nbsp; →</button></div></aside></div>
+<div class="tip row"><small>Flight guide</small><p id=guide aria-live=polite>Use Load to pack as much as fits, or drag a slider to take part of a supply. Launch to check your score.</p><button class=link onclick="page(1)">Read problem →</button></div>
+</section>
+<section hidden><article><small>Greedy algorithms / Fractional knapsack</small><h1>Emergency supply drones</h1>
+<p>You are designing a software system for drones that deliver emergency aid during natural disasters. Each drone has a limited weight capacity and must carry the most valuable combination of resources, such as food and medicine.</p>
+<p>Each supply has a weight and a value representing usefulness or market price. You may divide any supply. Taking a fraction of its weight gives the same fraction of its value. Each supply is available only once.</p>
+<p>Given the weights and values of n items and a drone capacity W, write a function that returns the maximum total value the drone can carry without exceeding W.</p>
+<h2>Input format</h2><p>The first line contains two integers n and W. Each of the next n lines contains two integers in the order value, weight.</p>
+<h2>Constraints</h2><p>No numerical bounds were specified. We assume nonnegative counts, capacities and weights. Positive zero-weight supplies are free to include. Supplies with zero or negative value can be skipped.</p>
+<h2>Output format</h2><p>Print one floating-point number representing the maximum value, rounded to two decimal places.</p>
+<div class=samples><div><h2>Sample input 0</h2><pre>3 50
+60 10
+100 20
+120 30</pre><small>Sample output 0</small><pre>240.00</pre><p>Values per kg are 6, 5 and 4. Take 10 kg of item 1, 20 kg of item 2 and 20 kg of item 3. Two thirds of item 3 adds 80, giving 60 + 100 + 80 = 240.00.</p></div>
+<div><h2>Sample input 1</h2><pre>2 10
+100 5
+60 10</pre><small>Sample output 1</small><pre>130.00</pre><p>Take all 5 kg of item 1 for 100. Use the remaining 5 kg for half of item 2, adding 30 for a total of 130.00.</p></div></div><button class=primary onclick="page(2)">Try custom input →</button></article></section>
+<section hidden><article><small>Solver verification</small><h1>Test lab</h1><p>Enter a mission in the problem input format. The browser runs the greedy solver locally. Load the same supplies into the simulator to try it yourself.</p>
+<label for=data>Custom input</label><textarea id=data rows=6>3 50
+60 10
+100 20
+120 30</textarea><div class=actions><button class=primary onclick="run(false)">Run input</button><button onclick="run(true)">Play mission</button></div><pre id=answer aria-live=polite>Ready</pre>
+<h2>Hidden test cases</h2><p>Check the browser solver against concealed inputs and expected answers. These local checks do not execute Java. Use the Java 15 editor to grade your own code.</p><button onclick="tests()">Run hidden tests</button><pre id=passed>Awaiting run</pre><button class=link onclick="page(3)">Open Java 15 editor →</button></article></section>
+<section hidden><article><small>Programming challenge • 04</small><h1>Java 15 studio</h1>
+<p>Complete Solution.main, then try a sample or your own input. Submit to unlock the walkthrough after your first graded attempt. Code runs in this browser with OpenJDK 17 targeting Java 15. The first run downloads the runtime and may take a few minutes.</p>
+<style>
+#src{font:14px/1.65 Consolas,monospace;tab-size:4;color:#91f6d9;white-space:pre}
+nav,.actions{flex-wrap:wrap}#log{white-space:pre-wrap;max-height:340px}#quiz label{display:block;cursor:pointer;color:#cee0ed;text-transform:none;font:16px/1.5 "Segoe UI";letter-spacing:0;padding:12px;border:1px solid var(--line);border-radius:9px;margin:9px 0}#quiz label:has(:checked){background:#173439;border-color:var(--mint)}#quiz input{width:auto;margin:0 12px 0 0}#student{background:#08111e;color:white;border:1px solid #46627a;padding:14px;font:inherit;border-radius:8px;cursor:text}#awards img{width:100%;border-radius:12px}#awards a,article a{color:var(--mint)}#awards a{display:block;margin:8px 0 24px}#quiz h2{margin:16px 0}#judge{position:absolute;width:1px;height:1px;left:-500px}
+</style>
+<div class=row><label for=src>Solution.java</label><button class=link onclick="if(confirm('Replace your draft with the starter?')){$('src').value=$('src').defaultValue;saveDraft()}">Reset draft</button></div>
+<textarea id=src rows=16 spellcheck=false autocapitalize=off>import java.io.*;
+import java.util.*;
+
+public class Solution {
+    public static void main(String[] args) throws Exception {
+        Scanner input = new Scanner(System.in);
+        int n = input.nextInt();
+        int capacity = input.nextInt();
+        int[][] items = new int[n][2];
+        for (int i = 0; i &lt; n; i++) {
+            items[i][0] = input.nextInt(); // value
+            items[i][1] = input.nextInt(); // weight
+        }
+        // Calculate and print the maximum value here.
+    }
+}</textarea>
+<div class=row><label for=stdin>Standard input</label><button class=link onclick="$('stdin').value=$('data').value">Use test lab input</button></div>
+<textarea id=stdin rows=4>3 50
+60 10
+100 20
+120 30</textarea>
+<div class=actions><button id=tryit onclick="execute(false)">Run input</button><button id=submit class=primary onclick="execute(true)">Submit • 10 hidden tests</button><button id=stop hidden onclick="cancelRun()">Stop</button></div>
+<pre id=log aria-live=polite>Ready for your first run.</pre>
+<p>Practice checks are concealed in the interface, but inspectable in browser files. Run only your own code. Built with <a href="https://cheerpj.com/">CheerpJ</a>.</p>
+<button id=reveal disabled onclick="$('solution').hidden=false;this.hidden=true;$('solution').scrollIntoView()">Reveal solution</button>
+<div id=solution hidden><small>Solution / Java 15</small><h1>Greedy approach</h1><p>Sort supplies by decreasing value per kilogram. Take as much as possible of each supply until the drone is full. If only part fits, multiply its value by the remaining capacity divided by its weight.</p><p>Why it works: swapping a kilogram of lower-value cargo for an available kilogram with a higher ratio always improves the score. Repeat until no better swap exists. Tied ratios give the same value.</p><p>Sorting takes O(n log n) comparisons. The scan takes O(n) steps and storage is O(n). The Java implementation compares ratios by cross multiplication and rounds only the final fractional contribution.</p>
+<div class=row><h2>Solution.java</h2><button onclick="copyCode(this)">Copy code</button></div><pre id=code>import java.io.*;
+import java.util.*;
+import java.math.*;
+
+public class Solution {
+    static class Item {
+        final BigInteger value, weight;
+
+        Item(String line) {
+            StringTokenizer tokens = new StringTokenizer(line);
+            value = new BigInteger(tokens.nextToken());
+            weight = new BigInteger(tokens.nextToken());
+            if (weight.signum() &lt; 0) throw new IllegalArgumentException();
+        }
+    }
+
+    static BigDecimal maximumValue(Item[] items, BigInteger capacity) {
+        // Keep useful supplies. Compare ratios by cross multiplication.
+        Item[] useful = Arrays.stream(items)
+            .filter(item -> item.value.signum() > 0)
+            .toArray(Item[]::new);
+        Arrays.sort(useful, (a, b) ->
+            b.value.multiply(a.weight).compareTo(a.value.multiply(b.weight)));
+
+        BigInteger total = BigInteger.ZERO;
+        for (Item item : useful) {
+            // Positive zero-weight items sort first, even at zero capacity.
+            if (item.weight.compareTo(capacity) &lt;= 0) {
+                total = total.add(item.value);
+                capacity = capacity.subtract(item.weight);
+            } else {
+                // Only the last item can be partial.
+                BigDecimal fraction = new BigDecimal(item.value.multiply(capacity))
+                    .divide(new BigDecimal(item.weight), 2, RoundingMode.HALF_UP);
+                return new BigDecimal(total).add(fraction);
+            }
+        }
+        return new BigDecimal(total).setScale(2);
+    }
+
+    public static void main(String[] args) throws IOException {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer header = new StringTokenizer(reader.readLine());
+        int n = Integer.parseInt(header.nextToken());
+        BigInteger capacity = new BigInteger(header.nextToken());
+        Item[] items = new Item[n];
+        for (int i = 0; i &lt; n; i++) items[i] = new Item(reader.readLine());
+        System.out.println(maximumValue(items, capacity).toPlainString());
+    }
+}
+</pre></div>
+</article></section>
+<section hidden><article><small>Final assessment • Fractional knapsack</small><h1>Flight certification</h1><p>Answer all 25 questions. Earn a badge at 15 correct and a certificate at 20. Scanning a QR code checks the quiz score, not the learner’s identity or Java submission.</p>
+<div id=exam><label for=student>Display name for your awards</label><input id=student maxlength=45 placeholder="Your name or alias"><p>The QR includes this name, date and answers. Anyone with the image can read them.</p>
+<div id=quiz></div><div class=actions><button id=prev onclick="step(-1)">Back</button><button class=primary id=forward onclick="step(1)">Next question</button></div></div>
+<div id=awards hidden></div></article></section>
+</main><dialog><small id=rank></small><h1 id=report></h1><p id=result></p><p id=review></p><div class=actions><button onclick="closeReport(false)">Retry</button><button id=next class=primary onclick="closeReport(true)">Next mission →</button></div></dialog>
+<script src="qrcode.js"></script><script>
+const $=id=>document.getElementById(id),levels=[ [50,[60,10],[100,20],[120,30]], [10,[100,5],[60,10]], [28,[90,20],[75,8],[48,6],[110,16]], [41,[91,13],[144,24],[70,7],[100,12],[93,11]] ];
+let current=0,C,A,q,start=null,custom,kg=0,points=0;
+const names=['Medicine','Food packs','Water','Blankets','Batteries'],colors=['#ff887d','#ffcb74','#6bc9ff','#b6a0ff','#55ebca'],paths=['M9 3h6v6h6v6h-6v6H9v-6H3V9h6z','M4 10Q0 3 12 3T20 10V21H4Z','M12 2Q-3 21 12 22Q27 21 12 2','M3 5h18v14H3z','M5 5h14v17H5zM9 1h6v3H9z'];
+function page(i){document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!=j);document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i==j));scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>page(i))
+$('level').onchange=()=>{let i=$('level').selectedIndex;if(i===4&&!custom){page(2);$('level').selectedIndex=current}else load(i)}
+function load(i){current=i;$('level').selectedIndex=i;[C,...A]=i===4?custom:levels[i];$('title').textContent=$('level').value.split(' · ').pop();$('mission').textContent=i===4?'Custom flight':'Mission 0'+(i+1)+' / 04   •   '+['Training','Training','Advanced','Expert'][i];
+$('items').innerHTML=A.map(([v,w],j)=>`<div class=item><div class=row><div class=icon><svg width=25 height=25 viewBox="0 0 24 24"><path fill="${colors[j%5]}" d="${paths[j%5]}"/></svg></div><div class=desc>${i===4?'Item '+(j+1):names[j]}<p>${v} value · ${w} kg</p></div><span class=qty id=q${j}></span><button id=b${j} onclick="pack(${j})"></button></div><input aria-label="Item ${j+1} quantity" type=range min=0 max=${w||1} value=0 oninput="change(${j},+this.value)"></div>`).join('');resetLoad()}
+function resetLoad(){q=A.map(()=>0);update();$('guide').textContent='Use Load to pack as much as fits, or drag a slider to take part of a supply. Launch to check your score.'}
+function change(i,x){q[i]=A[i][1]?Math.min(x,C-kg+q[i]):x;update()}
+function pack(i){change(i,q[i]?0:A[i][1]||1)}
+function update(){kg=0;let n=0n,d=1n;A.forEach(([v,w],i)=>{kg+=w?q[i]:0;if(!q[i])return;let den=BigInt(w||1);n=n*den+BigInt(v)*BigInt(q[i])*d;d*=den});let cents=(200n*(n<0n?-n:n)+d)/(2n*d);points=Number(cents)*(n<0n?-1:1)/100;document.querySelectorAll('.item input').forEach((s,i)=>{s.value=q[i];$('q'+i).textContent=A[i][1]?q[i]+' kg':q[i]?'Full':'Free';$('b'+i).textContent=q[i]?'Clear':'Load';$('b'+i).disabled=!q[i]&&kg===C&&!!A[i][1]});
+$('usage').textContent=kg+' / '+C+' kg';$('fill').style.width=(C?100*kg/C:0)+'%';$('mass').innerHTML=kg+' <em>kg</em>';$('score').textContent=points.toFixed(2);$('left').innerHTML=C-kg+' <em>kg</em>'}
+function solve([c,...a]){let total=0n,plan=a.map(()=>0);for(let [v,w,i] of a.map(([v,w],i)=>[v,w,i]).filter(x=>x[0]>0).sort((a,b)=>b[0]*a[1]-a[0]*b[1])){let x=Math.min(c,w);plan[i]=w?x:1;c-=x;let d=BigInt(w||1);total+=(BigInt(v)*BigInt(plan[i])*100n+d/2n)/d}return [String(total/100n)+'.'+String(total%100n).padStart(2,'0'),plan]}
+function hint(){$('guide').textContent='Prioritize the highest value per kg. In depot order: '+A.map(([v,w])=>w?(v/w).toFixed(2):'weightless').join(' · ')}
+function run(play){let rows=$('data').value.trim().split(/\r?\n/).map(l=>l.trim().split(/\s+/));if(rows.some(r=>r.length!==2||r.some(x=>! /^-?\d+$/.test(x)||Math.abs(+x)>10000000)||+r[1]<0)||+rows[0][0]!==rows.length-1){$('answer').textContent='Check row count, integer pairs and nonnegative weights. Browser limit: ±10,000,000 per number.';return}
+let d=[+rows[0][1],...rows.slice(1).map(r=>r.map(Number))];$('answer').textContent=solve(d)[0];if(play){if(d.length>101){$('answer').textContent+=' · Play mode supports up to 100 supplies.';return}custom=d;load(4);page(0)}}
+const cases="W1tbMCxbNjAsMTBdXSwiMC4wMCJdLFtbNV0sIjAuMDAiXSxbWzIwLFs1LDJdLFsxMiw4XV0sIjE3LjAwIl0sW1szLFsxMCw2XSxbMTgsM11dLCIxOC4wMCJdLFtbMSxbMiwzXV0sIjAuNjciXSxbWzgsWzEwLDVdLFsyMCwxMF1dLCIxNi4wMCJdLFtbMCxbOSwwXSxbMywxXV0sIjkuMDAiXSxbWzQsWy04LDFdLFswLDBdLFsxMSwzXV0sIjExLjAwIl0sW1sxLFsxLDhdXSwiMC4xMyJdLFtbMjAsWzk1LDE5XSxbNjAsMTBdLFs4MCwxMF1dLCIxNDAuMDAiXV0=";
+function tests(){$('passed').textContent=JSON.parse(atob(cases)).map(([d,a],i)=>'Case '+(i+1)+'   '+(solve(d)[0]===a?'PASS':'FAIL')).join('\n')}
+async function copyCode(b){try{await navigator.clipboard.writeText($('code').textContent);b.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Press Ctrl+C'}}
+function fly(){if(!q.some(Boolean)&&A.some(([v,w])=>v>0&&(!w||C>0))){hint();return}if(start!==null)return;start=performance.now();document.querySelectorAll('main button,main input,select,nav button').forEach(b=>b.disabled=true);$('status').textContent='● In transit';$('launch').textContent='Delivering…'}
+function finish(){start=null;document.querySelectorAll('main button,main input,select,nav button').forEach(b=>b.disabled=false);update();$('status').textContent='● Hovering';$('launch').textContent='Launch drone →';let [best,plan]=solve([C,...A]),win=points.toFixed(2)===best;
+$('rank').textContent='Delivery complete';$('report').textContent=win?'Perfect delivery!':'Aid delivered';$('result').textContent='Your value   '+points.toFixed(2)+'\nMaximum   '+best;$('review').textContent=win?'You found an optimal load.':'One optimal load in depot order: '+plan.map((x,i)=>A[i][1]?x+' kg':x?'Full':'Skip').join(', ');$('next').textContent=current>=3?'First mission':'Next mission →';document.querySelector('dialog').showModal()}
+function closeReport(next){document.querySelector('dialog').close();load(next?(current>=3?0:current+1):current)}
+load(0)
+const cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),bg=document.createElement('canvas');bg.width=480;bg.height=270;let g=bg.getContext('2d'),seed=48;
+function rand(){return (seed=seed*16807%2147483647)/2147483647}
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function poly(c,...a){g.fillStyle=c;g.beginPath();for(let i=0;i<a.length;i+=2)g.lineTo(a[i],a[i+1]);g.closePath();g.fill()}
+function disk(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function landscape(){
+g=bg.getContext('2d');let sky=g.createLinearGradient(0,0,0,155);['#4375ac','#a8bed1','#ffd29e','#ff9c73'].forEach((c,i)=>sky.addColorStop(i/3,c));rect(0,0,480,270,sky)
+disk(340,75,47,'#ffeab723');disk(340,75,34,'#ffeab742');disk(340,75,24,'#fff5c4')
+for(let i=0;i<26;i++){let x=rand()*500-40,y=18+rand()*74;for(let j=0;j<4;j++)rect(x+rand()*35,y-rand()*6,15+rand()*42,1+rand()*4,'#ffe4c64a')}
+for(let i=0;i<12;i++){let x=i*49-30,y=56+rand()*62;poly('#8c829d',x-95,157,x-20,y+17,x,y,x+16,y+17,x+29,y+20,x+105,157);poly('#e0a89e',x,y,x+16,y+17,x+29,y+20,x+68,y+57,x+25,y+33,x+19,y+35);poly('#ffe3c8',x-21,y+18,x,y,x+16,y+17,x+6,y+12,x+3,y+16,x-4,y+10)}
+function pine(x,y,h,c){rect(x-1,y-h,2,h,c);for(let i=0;i<4;i++){let a=h*(.11+i*.034),b=y-h+i*h*.19;poly(c,x,b,x-a,b+h*.38,x,b+h*.32,x+a,b+h*.38)}}
+for(let k=0;k<3;k++){let c=['#656887','#364f70','#1c3c54'][k];for(let x=0;x<480;x++){let y=131+19*k+Math.sin(x/38+k*3)*12-Math.abs(x-280)*.16+rand()*3;rect(x,y,1,190-y,c);if(rand()<.35)pine(x,y+4,4+rand()*(5+k*6),c)}}
+let water=g.createLinearGradient(0,169,0,270);water.addColorStop(0,'#f6b498');water.addColorStop(.4,'#618fa6');water.addColorStop(1,'#184d6a');rect(0,169,480,101,water)
+for(let i=0;i<690;i++){let x=rand()*480,y=169+rand()*101;rect(x,y,rand()*19,1,Math.abs(x-329)<rand()*70?'#ffdb9cb0':'#bce9f234')}
+for(let k of [0,1]){g.save();if(k){g.translate(480,0);g.scale(-1,1)}
+poly('#102c42',0,150,120,182,168,190,86,198,0,218);for(let i=0;i<60;i++){let x=rand()*148;pine(x,167+x*.16,10+rand()*(160-x)*.39,'#102c42')}
+poly('#132639',0,213,125,211,155,225,190,266,0,282);poly('#45736a',0,207,103,205,137,212,155,225,71,236,0,234);g.restore()}
+for(let x of [355,427]){rect(x,186,35,24,'#d28155');poly('#ffe2aa',x-5,188,x+15,171,x+39,188);rect(x+12,193,11,17,'#572f38');rect(x+14,178,3,9,'#e14a36');rect(x+11,181,9,3,'#e14a36')}
+for(let x of [91,396]){rect(x-56,223,112,13,'#0c2030');rect(x-52,218,104,8,'#56667a');rect(x-46,219,92,2,'#b0bac0');for(let a=-48;a<51;a+=18)rect(x+a,226,9,4,'#ffa63a');for(let a of [-42,34]){rect(x+a,236,7,34,'#0a192a');rect(x+a,213,6,5,'#7bffdf')}}
+for(let x of [0,20,465,479])pine(x,275,68+rand()*52,'#091d30')
+g=ctx}
+landscape()
+function crate(x,y){rect(x-14,y,28,22,'#472c26');rect(x-13,y+1,26,18,'#ee8337');rect(x-13,y+1,26,4,'#ffca6d');for(let a of [-10,7])rect(x+a,y,3,21,'#84432a');rect(x-2,y+5,4,12,'white');rect(x-6,y+9,12,4,'white')}
+function draw(t){g.drawImage(bg,0,0);let f=start===null?0:Math.min(1,Math.max(0,(t-start)/4600)),u=Math.min(1,f/.68),s=u*u*(3-2*u),x=91+s*305,y=113+Math.sin(t/430)*3-54*Math.sin(s*Math.PI)+Math.min(1,Math.max(0,(f-.68)*6))*22;
+for(let i=0;i<17;i++)rect(190+i*8,217+i%8*6,5+3*Math.sin(i+t/500),1,'#ffeaca88')
+for(let i=0;i<4;i++){let a=(t/90+i*13)%540-30,b=39+i%3*7;poly('#374362',a-5,b,a,b+2,a+5,b,a,b+4)}
+for(let i=0;i<17;i++){let a=i/16;disk(94+302*a,113-54*Math.sin(a*Math.PI)+22*a,1.6,a<s?'#78ffda':'#ffffff99')}
+let pulse=(t%1600)/1600;g.strokeStyle='rgba(100,255,211,'+(1-pulse)+')';g.lineWidth=2;g.beginPath();g.arc(396,135,13+pulse*17,0,7);g.stroke();disk(396,135,10,'#103d44');rect(394,129,4,12,'#69ffda');rect(390,133,12,4,'#69ffda')
+let drop=Math.min(1,Math.max(0,(f-.8)*7)),cy=y+23+(196-y-23)*drop;
+if(q.some(Boolean)){if(drop<1){g.strokeStyle='#263044';g.beginPath();g.moveTo(x-8,y+5);g.lineTo(x-12,cy);g.moveTo(x+8,y+5);g.lineTo(x+12,cy);g.stroke()}crate(x,cy)}
+g.save();g.translate(Math.round(x),Math.round(y));g.rotate(.11*Math.sin(Math.PI*s))
+for(let a of [-1,1]){g.save();g.scale(a,1);poly('#192839',8,-3,37,-14,39,-8,12,3);rect(33,-20,10,12,'#182333');rect(33,-17,10,3,'#ff863b');let w=16+8*Math.cos(t/22);rect(38-w,-22,w*2,2,'#102335');rect(14,-23,48,4,'#d2edff66');rect(15,3,3,12,'#152638');rect(12,14,13,3,'#152638');rect(34,-10,6,2,a<0?'#ff5353':'#61ffcb');g.restore()}
+poly('#192839',-24,-6,22,-6,15,10,-15,10);poly('#e8eff1',-25,-6,-14,-13,13,-13,25,-6,19,1,-20,1);rect(-9,-13,18,14,'#ff772e');rect(-7,-4,14,12,'#0b1829');disk(0,2,4,'#50889d');disk(1,1,2,'#aaffff');g.restore()
+$('alt').textContent='ALT '+Math.round((218-y)*.4)+' M';if(f===1)finish();requestAnimationFrame(draw)}
+requestAnimationFrame(draw)
+function saveDraft(){try{localStorage.airJava=$('src').value}catch{}}
+try{if(localStorage.airJava)$('src').value=localStorage.airJava}catch{}
+$('src').oninput=saveDraft
+$('src').onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();e.target.setRangeText('    ',e.target.selectionStart,e.target.selectionEnd,'end');saveDraft()}}
+let frame,turn=0
+function cancelRun(msg='Stopped.'){turn++;frame?.remove();frame=null;$('tryit').disabled=$('submit').disabled=false;$('stop').hidden=true;$('log').textContent=msg}
+async function execute(submit){
+ const id=++turn,box=$('log'),src=$('src').value,all=JSON.parse(atob(cases));
+ $('tryit').disabled=$('submit').disabled=true;$('stop').hidden=false
+ box.textContent='Starting Java… Keep this tab open.'
+ let timer=setTimeout(()=>{if(id===turn)cancelRun('Timed out. Check your connection and code, then retry.')},180000)
+ try{
+ if(location.protocol==='file:')throw Error('Open the HTTPS site or serve the folder over HTTP to run Java.')
+ if(!frame){
+ frame=document.createElement('iframe');frame.id='judge';frame.title='Java runtime';frame.src='runner.html'
+ await new Promise((ok,no)=>{frame.onload=ok;frame.onerror=no;document.body.append(frame)})
+ }
+ if(id!==turn)return
+ box.textContent='Loading compiler and running '+(submit?'hidden cases…':'custom input…')
+ let input=submit?all.map(([d])=>[d.length-1+' '+d[0],...d.slice(1).map(x=>x.join(' '))].join('\n')+'\n').join('@'):$('stdin').value+'\n'
+ let output=await frame.contentWindow.judge(src,input)
+ if(id!==turn)return
+ if(!output.startsWith('OK@'))box.textContent=output
+ else if(!submit)box.textContent=output.slice(3)||'(No output)'
+ else{
+ let rows=output.split('@').slice(1),count=0;
+ let report=all.map(([,a],i)=>{let pass=rows[i]===a;if(pass)count++;return 'Case '+(i+1)+'    '+(pass?'PASS':'FAIL')})
+ box.textContent=count+' / 10 passed\n'+report.join('\n');$('reveal').disabled=false
+ }
+ }catch(e){if(id===turn)cancelRun('Java could not finish. '+e.message)}
+ finally{clearTimeout(timer);if(id===turn){$('tryit').disabled=$('submit').disabled=false;$('stop').hidden=true}}
+}
+const bank=`What does the drone maximize?|Total aid value|Number of items|Payload weight|Unused capacity
+Which quantity determines priority for positive weights?|Value divided by weight|Weight divided by value|Value times weight|Weight alone
+What is the ratio of 84 value to 12 kg?|7|6|8|72
+How should ratios be sorted?|Highest first|Lowest first|Alphabetically|By input order
+What makes this knapsack fractional?|Any share of an item may be taken|Weights must be decimals|Values must be fractions|Items can be reused
+What is the first line of input?|Item count and capacity|Value and weight|Capacity and value|Two item weights
+How is each supply entered?|Value then weight|Weight then value|Ratio then value|Weight only
+A 30 kg crate is worth 120. What are 20 kg worth?|80|60|100|120
+A 5 kg kit is worth 100. What is its value per kg?|20|5|50|100
+Which item goes first: A (60,10), B (100,20), C (120,30)?|A|B|C|All are tied
+How much capacity remains after loading 10 and 20 kg into a 50 kg drone?|20 kg|10 kg|30 kg|0 kg
+What is the first sample’s optimal value?|240.00|280.00|220.00|180.00
+What fraction of a 10 kg supply fits in 5 kg?|One half|One third|All|None
+What is the second sample’s optimal value?|130.00|160.00|100.00|120.00
+What if two supplies have identical positive ratios?|Either can go first|Skip both|Always split both|Choose randomly and lose value
+What should happen to a positive-value, weightless item?|Include it once|Discard it|Charge one kg|Repeat it forever
+What is optimal with no supplies?|0.00|1.00|Capacity|Undefined
+What if capacity exceeds all positive-value cargo weight?|Take all positive-value cargo|Repeat the best item|Discard the lightest|Fill with negative-value items
+Which argument proves the greedy choice?|Exchange lower-value kg for higher-value kg|Every item weighs the same|All values are equal|The largest crate always fits
+For which variant can ratio-based greedy fail?|0/1 knapsack|Divisible linear-value cargo|One divisible supply|Equal positive ratios with splitting
+What is the usual comparison sorting complexity?|O(n log n)|O(1)|O(n²) always|O(log n)
+How long is a single scan of n sorted items in the worst case?|O(n)|O(log n)|O(1)|O(n²)
+How many partial items are needed at most in the standard greedy solution?|One|Two|All items|Exactly zero
+Which expression gives value for x kg of a positive-weight item?|value × x / weight|weight × x / value|value / x|value × weight
+How should a maximum of 2 divided by 3 be printed?|0.67|0.66|0.7|0.6667`.split('\n').map(s=>s.split('|'))
+let pos=0,picks=[]
+function showQuestion(){
+ let [question,...opts]=bank[pos],order=[0,1,2,3].sort(()=>Math.random()-.5)
+ $('quiz').innerHTML='<small>Question '+(pos+1)+' / 25</small><h2>'+question+'</h2>'+order.map(j=>'<label><input type=radio name=choice value='+j+(picks[pos]===j?' checked':'')+'>'+opts[j]+'</label>').join('')
+ $('prev').disabled=!pos;$('forward').disabled=picks[pos]==null;$('forward').textContent=pos===24?'Grade assessment':'Next question →'
+}
+$('quiz').onchange=e=>{picks[pos]=+e.target.value;$('forward').disabled=false}
+function step(d){
+ if(pos+d<25){pos+=d;showQuestion();return}
+ if(!$('student').value.trim()){$('student').focus();$('student').placeholder='Enter a display name to finish';return}
+ award([$ ('student').value.trim(),new Date().toISOString().slice(0,10),picks.join('')],false)
+}
+function award(data,verify){
+ let [name,date,key]=data
+ if(typeof name!=='string'||!name.trim()||name.length>45||!/^\d{4}-\d\d-\d\d$/.test(date)||!/^([0-3]){25}$/.test(key))throw Error()
+ let score=[...key].filter(x=>x==='0').length,box=$('awards')
+ $('exam').hidden=true;box.hidden=false;box.innerHTML='<small></small><h2></h2><p></p>'
+ box.children[0].textContent=verify?'QR score check • Self-reported record':'Assessment complete'
+ box.children[1].textContent=name+' · '+score+' / 25'
+ box.children[2].textContent=date+' • '+(score>=20?'Certificate and badge earned':score>=15?'Badge earned':'Below award threshold')
+ if(verify){box.children[2].textContent+=' • Recalculated from encoded answers. This record is unsigned and can be edited.';return}
+ let url='https://sarlayash.github.io/Airbridge-Greedy-Algorithm-Game/#check='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(data)))))
+ for(let cert of score>=20?[false,true]:score>=15?[false]:[]){
+ let canvas=document.createElement('canvas'),w=canvas.width=cert?1800:1200,h=canvas.height=1200,c=canvas.getContext('2d')
+ let grad=c.createLinearGradient(0,0,w,h);grad.addColorStop(0,'#081728');grad.addColorStop(1,'#16434e');c.fillStyle=grad;c.fillRect(0,0,w,h)
+ let gold='#f1c879',mint='#65efcc'
+ c.strokeStyle=gold;c.lineWidth=4;c.strokeRect(32,32,w-64,h-64);c.strokeStyle='#477581';c.strokeRect(48,48,w-96,h-96)
+ function line(t,y,size,col='white',font='Arial'){c.fillStyle=col;c.textAlign='center';c.font='bold '+size+'px '+font;c.fillText(t,w/2,y,w-170)}
+ line('A I R B R I D G E    /    A C A D E M Y',135,32,mint)
+ c.beginPath();for(let j=0;j<6;j++){let a=j*Math.PI/3;c.lineTo(w/2+86*Math.sin(a),266-86*Math.cos(a))}c.closePath();c.strokeStyle=gold;c.lineWidth=8;c.stroke()
+ line(score>=23?'III':score>=20?'II':'I',287,62,gold,'Georgia')
+ line(cert?'Certificate of Achievement':score>=23?'Flight Commander':score>=20?'Rescue Pilot':'Cadet',460,82,gold,'Georgia')
+ line(name,591,80);line('Greedy Algorithms  •  Fractional Knapsack',677,42,mint)
+ line('Assessment     '+score+' / 25     •     '+date,746,33)
+ let qr=qrcode(0,'M');qr.addData(url);qr.make();let n=qr.getModuleCount(),scale=Math.floor(315/(n+8)),size=(n+8)*scale,x=Math.floor((w-size)/2)
+ c.fillStyle='white';c.fillRect(x,788,size,size);c.fillStyle='black';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(qr.isDark(r,k))c.fillRect(x+(k+4)*scale,788+(r+4)*scale,scale,scale)
+ line('SCAN TO CHECK QUIZ SCORE',1135,22,mint)
+ let a=document.createElement('a'),img=new Image();a.href=img.src=canvas.toDataURL();a.download=cert?'Airbridge-Certificate.png':'Airbridge-Badge.png';a.textContent='Download '+(cert?'certificate':'badge')+' · PNG';box.append(img,a)
+ }
+ let review=document.createElement('details');review.innerHTML='<summary>Review answers</summary>'+bank.map(([question,...opts],i)=>'<p>'+question+'<br>Your answer: '+opts[key[i]]+' · Correct: '+opts[0]+'</p>').join('');box.append(review)
+ let retry=document.createElement('button');retry.textContent='Try again';retry.onclick=()=>{pos=0;picks=[];box.hidden=true;$('exam').hidden=false;showQuestion()};box.append(retry)
+}
+showQuestion()
+function checkQR(){if(location.hash.startsWith('#check=')){page(4);try{award(JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(7)))))),true)}catch{$('awards').hidden=false;$('awards').textContent='Invalid QR record.'}}}
+checkQR();window.onhashchange=checkQR
+
+</script></html>

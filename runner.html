@@ -1,0 +1,14 @@
+<!doctype html><script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script><script>
+let runtime;
+async function init(){
+ await cheerpjInit({version:17});
+ let bytes=new Uint8Array(await (await fetch('judge.jar')).arrayBuffer());
+ cheerpOSAddStringFile('/str/judge.jar',bytes);
+ let lib=await cheerpjRunLibrary('/str/judge.jar');
+ return await lib.Judge
+}
+async function judge(src,stdin){
+ let Judge=await (runtime??=init());
+ return String(await Judge.run(src,stdin))
+}
+</script>
