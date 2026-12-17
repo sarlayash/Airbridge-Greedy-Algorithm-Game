@@ -9,8 +9,20 @@ function chooseDevice(){
  scrollTo(0,0)
 }
 movie.onended=movie.onerror=$('skip').onclick=chooseDevice
+const englishTrack=movie.src
+function narrate(hindi){
+ const choice=hindi?'hi-IN':'en-IN'
+ $('language').value=choice
+ $('hiIntro').classList.toggle('chosen',hindi)
+ $('enIntro').classList.toggle('chosen',!hindi)
+ movie.src=hindi?movie.dataset.hindi:englishTrack
+ movie.currentTime=0;movie.muted=false
+ movie.play().catch(e=>{if(e.name!=='AbortError')movie.controls=true})
+}
+$('hiIntro').onclick=()=>narrate(true)
+$('enIntro').onclick=()=>narrate(false)
 function intro(){
- synth?.cancel();document.body.classList.add('boot');$('gate').hidden=false;$('cinema').hidden=false;$('choose').hidden=true;movie.currentTime=0;movie.muted=true
+ synth?.cancel();document.body.classList.add('boot');$('gate').hidden=false;$('cinema').hidden=false;$('choose').hidden=true;movie.currentTime=0;movie.muted=true;$('hiIntro').classList.remove('chosen');$('enIntro').classList.remove('chosen')
  movie.play().catch(e=>{if(e.name!=='AbortError')chooseDevice()})
 }
 function enter(mode){
@@ -26,6 +38,7 @@ const cues=[
 ['Enter the item count and capacity first. Then enter the value and weight of each supply on a new line.','पहले सामान की संख्या और ड्रोन की क्षमता लिखिए। फिर हर नई लाइन में एक चीज़ की कीमत और वज़न लिखिए।'],
 ['Write your Java solution. Try your own input, then submit it for ten hidden tests. This part needs internet.','जावा में अपना कोड लिखिए। पहले अपनी इनपुट से जाँचिए। फिर दस टेस्ट के लिए सबमिट कीजिए। इसके लिए इंटरनेट चाहिए।'],
 ['Answer all twenty five questions. Fifteen correct answers earn a badge. Twenty earn a certificate.','सभी पच्चीस सवालों के जवाब दीजिए। पंद्रह सही जवाबों पर बैज और बीस पर सर्टिफिकेट मिलेगा।']]
+cues.push(['Follow each branch to decide whether to take all or part of the next supply.','तीरों के साथ चलिए और तय कीजिए कि कितना सामान लेना है।'],['Read the steps, then trace the example.','हर कदम पढ़िए और उदाहरण से मिलाइए।'],...['Python','C','C++'].map(n=>['Reveal or download the '+n+' reference solution.',n+' का समाधान देखिए या डाउनलोड कीजिए।']),['Score twenty or more to download your recommendation letter.','सिफ़ारिश पत्र के लिए कम से कम बीस सही जवाब दीजिए।'])
 function guide(pair){
  if(document.body.classList.contains('boot'))return
  let lang=$('voice').value,index=[...document.querySelectorAll('nav button')].findIndex(b=>b.classList.contains('active'))

@@ -13,4 +13,9 @@ New certificates store ISO timestamps from the device and display India Standard
 Powered By Kapil. Copyright © Kapil. Third-party components retain their respective licenses.
 
 ## Android APK
-[Download Airbridge 1.0.0](https://sarlayash.github.io/Airbridge-Greedy-Algorithm-Game/Airbridge.apk) for Android 8+ with a current Android System WebView. The APK bundles the game, quiz and certificate generator. The app requests no Android permissions. Java compilation uses the separate online browser app. APK SHA-256 is published in Airbridge.apk.sha256.
+[Download Airbridge 1.1.0](https://sarlayash.github.io/Airbridge-Greedy-Algorithm-Game/Airbridge.apk) for Android 8+ with a current Android System WebView. The APK bundles the game, quiz and certificate generator. The app requests no Android permissions. Java compilation uses the separate online browser app. APK SHA-256 is published in Airbridge.apk.sha256.
+## Learning library (1.1)
+The English and Hindi narration buttons restart the 15-second intro with audio. The first autoplay is muted. The separate Flowchart, Pseudocode, Python, C and C++ sections work offline. Reference code can be viewed or saved. Only the Java editor compiles in the web app. C and C++ expect signed 32-bit integer inputs and nonnegative weights and capacities.
+A score of 20/25 unlocks the PDF recommendation for the current attempt. Its typed Kapil sign-off is not a handwritten or cryptographic signature. Download before refreshing or retaking the assessment. The learner name, quiz answers and device clock are self-reported.
+Speech was synthesized locally using Piper with [LJ Speech](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/medium) and [Priyamvada](https://huggingface.co/rhasspy/piper-voices/tree/main/hi/hi_IN/priyamvada/medium). The Hindi model card credits PravalX and AI4Bharat and lists [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) for its training dataset. Use the Hindi narration for noncommercial education under the same terms.
+
