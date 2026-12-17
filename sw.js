@@ -1,4 +1,4 @@
-const prefix='airbridge-drone-',version=prefix+'1'
+const prefix='airbridge-drone-',version=prefix+'2'
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  let c=await caches.open(version)
  await c.addAll(['./','index.html','icon.png','small.png','game.webmanifest','intro.mp4','qrcode.js','guide.js','runner.html','judge.jar','offline.html'])
@@ -19,3 +19,4 @@ self.addEventListener('fetch',e=>{
  return hit
  })())
 })
+

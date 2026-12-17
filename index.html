@@ -12,7 +12,7 @@ body.boot>header,body.boot>main,body.boot>#tools{display:none}
 #choose h1{line-height:1.15;margin:14px 0 24px}
 #choose select{width:100%;margin:5px 0 16px}
 #choose button{min-height:64px;flex:1}
-.scan{text-align:center;font-size:14px}.scan img{display:block;margin:0 auto 8px;width:min(100%,180px);image-rendering:pixelated;border-radius:10px}
+.scan{text-align:center;font-size:14px}.scan img{display:block;height:auto;margin:0 auto 8px;width:min(100%,180px);image-rendering:pixelated;border-radius:10px}
 .scan a,#installBox a{color:var(--mint)}
 #tools{margin:14px auto 0;width:min(1200px,94%);padding:10px 14px;border-radius:12px;background:#122236;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 #tools select,#tools button{padding:7px 11px;font-size:14px}
@@ -42,6 +42,7 @@ nav{width:100%;justify-content:flex-start}nav button{font-size:13px;padding:6px}
 <div class=actions><button class=primary id=laptop>▣ Laptop</button><button id=mobile>▯ Mobile</button></div>
 <p style="font-size:13px;margin-top:14px">Choose your layout to start. Voice quality depends on your device.</p></div>
 <div class=scan></div></div></div>
+
 <header><strong><svg width="39" height="34" viewBox="0 0 40 34"><path fill="#55ebca" d="M1 29 18 3l17 26-17-9z"/><path fill="#09111e" d="M18 11v9L8 26z"/></svg> Airbridge</strong><nav><button class=active>Simulator</button><button>Problem</button><button>Test lab</button><button>Java 15</button><button>Assessment</button></nav><small id=network>● Online</small></header>
 <div id=tools><select aria-label="Voice language" id=voice></select><button id=repeat>▶ Listen</button><span id=caption aria-live=polite>Flight assistant</span><button id=downloadGame>QR · Get game ↓</button></div><main>
 <section>
